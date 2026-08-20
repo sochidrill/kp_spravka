@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Красная Поляна · Схема курорта для сотрудников</title>
+    <title>Справочник эксперта · Красная Поляна</title>
     <style>
         :root {
             --bg: #f5f7fa;
@@ -19,9 +19,11 @@
             --forest: #bbf7d0;
             --high: #c7d2fe;
             --peak: #fbcfe8;
+            --red: #b91c1c;
+            --red-bg: #fee2e2;
             --shadow-sm: 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.05);
-            --radius: 20px;
-            --radius-inner: 14px;
+            --radius: 24px;
+            --radius-inner: 16px;
         }
 
         * {
@@ -35,7 +37,7 @@
             font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
             color: var(--text);
             line-height: 1.5;
-            padding: 16px 12px 40px;
+            padding: 20px 14px 40px;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -43,31 +45,32 @@
         }
 
         .container {
-            max-width: 780px;
+            max-width: 800px;
             width: 100%;
             margin: 0 auto;
         }
 
-        /* Заголовок */
+        /* Общие элементы */
         .header {
             margin-bottom: 24px;
             text-align: center;
         }
 
         .header h1 {
-            font-size: 1.9rem;
-            font-weight: 700;
+            font-size: 2.2rem;
+            font-weight: 800;
             letter-spacing: -0.02em;
-            background: linear-gradient(135deg, #0f766e, #1e3a8a);
+            background: linear-gradient(135deg, #b91c1c, #dc2626);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             margin-bottom: 6px;
+            text-transform: uppercase;
         }
 
         .header .sub {
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 500;
             background: #ffffffcc;
             backdrop-filter: blur(4px);
@@ -77,7 +80,6 @@
             box-shadow: var(--shadow-sm);
         }
 
-        /* Легенда (быстрая навигация) */
         .legend {
             display: flex;
             flex-wrap: wrap;
@@ -113,7 +115,6 @@
         .dot.peak { background: var(--peak); }
         .dot.extra { background: #fde68a; }
 
-        /* Основная схема – вертикальные карточки */
         .scheme {
             display: flex;
             flex-direction: column;
@@ -181,6 +182,8 @@
             letter-spacing: 0.3px;
             display: inline-block;
             white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
         }
 
         .arrow-icon {
@@ -207,10 +210,7 @@
             gap: 5px;
             border: 1px solid #e0e7ff;
             transition: 0.1s ease;
-        }
-
-        .point:hover {
-            background: #e0e7ff;
+            cursor: default;
         }
 
         .point.extra {
@@ -248,7 +248,6 @@
             background: #ffffff;
         }
 
-        /* Внешние услуги блок */
         .outside-card {
             background: #fffbeb;
             border: 1px dashed #f59e0b;
@@ -273,7 +272,168 @@
             gap: 8px;
         }
 
-        /* адаптивность */
+        /* Стили для второй вкладки (справочник по билетам) */
+        .tab-navigation {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: #b91c1c;
+            border-color: #b91c1c;
+            color: white;
+            box-shadow: 0 8px 16px rgba(185,28,28,0.15);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Карточки тарифов */
+        .ticket-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .ticket-card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            padding: 20px 18px;
+            box-shadow: var(--shadow-sm);
+            border-left: 8px solid #0f766e;
+            border: 1px solid var(--line);
+        }
+
+        .ticket-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #0f172a;
+        }
+
+        .ticket-desc {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .badge-tariff {
+            display: inline-block;
+            background: #f1f5f9;
+            color: #1e293b;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-right: 6px;
+        }
+
+        .special-offer {
+            background: #fef2f2;
+            border-left: 8px solid #b91c1c;
+        }
+
+        .client-types {
+            background: #f8fafc;
+            border-radius: var(--radius-inner);
+            padding: 16px;
+            margin-top: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .client-type-item {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.9rem;
+        }
+
+        .client-type-item:last-child {
+            border-bottom: none;
+        }
+
+        .client-name {
+            font-weight: 700;
+            min-width: 110px;
+            color: #1e293b;
+        }
+
+        .client-discount {
+            color: #b91c1c;
+            font-weight: 700;
+            background: #fee2e2;
+            padding: 2px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+        }
+
+        .footer-nav {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .next-btn {
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(30,58,138,0.2);
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .next-btn:hover {
+            background: #172554;
+            transform: translateY(-2px);
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
         @media (max-width: 500px) {
             .zone-title {
                 font-size: 1.1rem;
@@ -290,222 +450,307 @@
                 font-size: 0.75rem;
                 padding: 5px 10px;
             }
-        }
-
-        /* Мелкие штрихи */
-        hr {
-            border: none;
-            border-top: 1px solid var(--line);
-            margin: 10px 0;
-        }
-
-        .footer-note {
-            margin-top: 30px;
-            text-align: center;
-            font-size: 0.75rem;
-            color: #94a3b8;
+            .tab-btn {
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <!-- Заголовок обновлённый -->
         <div class="header">
-            <h1>⛷️ Красная Поляна</h1>
-            <div class="sub">Интерактивная схема · обучение сотрудников</div>
+            <h1>Справочник эксперта «Чем заняться»</h1>
+            <div class="sub">обучение сотрудников · Красная Поляна</div>
         </div>
 
-        <!-- Легенда -->
-        <div class="legend">
-            <span><span class="dot sky"></span> 540 м</span>
-            <span><span class="dot forest"></span> 960 м</span>
-            <span><span class="dot high"></span> 1370-1460 м</span>
-            <span><span class="dot peak"></span> 2050-2375 м</span>
-            <span><span class="dot extra"></span> Вне курорта</span>
+        <!-- Табы для переключения -->
+        <div class="tab-navigation">
+            <button class="tab-btn active" id="tab1Btn">🗺️ Схема курорта</button>
+            <button class="tab-btn" id="tab2Btn">🎫 Билеты и тарифы</button>
         </div>
 
-        <!-- Основная схема -->
-        <div class="scheme">
-
-            <!-- Стартовая точка 540 -->
-            <div class="zone-card" style="background: linear-gradient(145deg, #ffffff, #f0f9ff);">
-                <div class="zone-header">
-                    <span class="zone-title">📍 Старт · 540 м</span>
-                    <span class="elevation-badge">высота 540</span>
-                </div>
-                <div class="route-line">
-                    <span class="cableway">🚡 «Красная поляна»</span>
-                    <span class="arrow-icon">⬆️</span>
-                    <span>до 960 м</span>
-                </div>
-                <div class="points-list">
-                    <span class="point">🎫 Кассы / прокат</span>
-                    <span class="point">🅿️ Парковка</span>
-                </div>
-                <div style="margin-top: 12px; font-size:0.85rem; background:#eef2ff; padding:8px 12px; border-radius: 20px;">
-                    <strong>ℹ️ Отсюда только одна канатная дорога на 960.</strong>
-                </div>
+        <!-- ===== ВКЛАДКА 1: СХЕМА ===== -->
+        <div class="tab-content active" id="tab1Content">
+            <div class="legend">
+                <span><span class="dot sky"></span> 540 м</span>
+                <span><span class="dot forest"></span> 960 м</span>
+                <span><span class="dot high"></span> 1370-1460 м</span>
+                <span><span class="dot peak"></span> 2050-2375 м</span>
+                <span><span class="dot extra"></span> Вне курорта</span>
             </div>
 
-            <!-- 960 основная зона -->
-            <div class="zone-card" style="background: linear-gradient(145deg, #ffffff, #f3fef7);">
-                <div class="zone-header">
-                    <span class="zone-title">🌲 Поляна 960</span>
-                    <span class="elevation-badge">высота 960</span>
-                </div>
-                <div class="points-list" style="margin-bottom: 6px;">
-                    <span class="point">🐕 Хаски центр</span>
-                    <span class="point">🦙 Дача альпака (зоопарк)</span>
-                    <span class="point">🌳 Лес чудес</span>
-                    <span class="point">🦫 Капибара и друзья</span>
-                    <span class="point">♨️ Горные бани 4 стихии</span>
-                    <span class="point">🏨 Отели, рестораны, бары</span>
-                    <span class="point">🔭 Смотровые</span>
-                </div>
-                <div style="margin-top: 16px;">
-                    <div class="sector-divider">⬇️ Два сектора ⬇️</div>
-                </div>
-
-                <!-- Восточный сектор -->
-                <div class="nested">
-                    <div style="font-weight: 700; color: #0f766e; margin: 8px 0 2px;">🌄 ВОСТОЧНЫЙ СЕКТОР</div>
-                    <!-- 960->1000 -->
-                    <div class="sub-zone">
-                        <div class="route-line">
-                            <span class="cableway">🚡 «Восточный лес»</span>
-                            <span>960 → 1000 м</span>
-                            <span style="color:#334155;">(пересадочная)</span>
-                        </div>
+            <div class="scheme">
+                <!-- 540 -->
+                <div class="zone-card" style="background: linear-gradient(145deg, #ffffff, #f0f9ff);">
+                    <div class="zone-header">
+                        <span class="zone-title">📍 Старт · 540 м</span>
+                        <span class="elevation-badge">высота 540</span>
                     </div>
-                    <!-- 1000->900 -->
-                    <div class="sub-zone">
-                        <div class="route-line">
-                            <span class="cableway">🚡 «Старт чемпиона»</span>
-                            <span>1000 → 900 м</span>
-                        </div>
-                        <div class="points-list">
-                            <span class="point">🪢 Верёвочный парк</span>
-                        </div>
+                    <div class="route-line">
+                        <span class="cableway">🚡 «Красная поляна»</span>
+                        <span class="arrow-icon">⬆️</span>
+                        <span>до 960 м</span>
                     </div>
-                    <!-- 900->1370 Водопад -->
-                    <div class="sub-zone">
-                        <div class="route-line">
-                            <span class="cableway">🚡 «Водопад Поликаря»</span>
-                            <span>900 → 1370 м</span>
-                        </div>
-                        <div class="points-list">
-                            <span class="point" style="background:#0f766e; color:white;">💧 Водопад Поликаря (главный объект)</span>
-                        </div>
+                    <div class="points-list">
+                        <span class="point">🎫 Кассы / прокат</span>
+                        <span class="point">🅿️ Парковка</span>
                     </div>
                 </div>
 
-                <!-- Центральный сектор -->
-                <div class="nested" style="margin-top: 16px;">
-                    <div style="font-weight: 700; color: #1e3a8a; margin: 8px 0 2px;">🏔️ ЦЕНТРАЛЬНЫЙ СЕКТОР</div>
-                    <!-- 960->1460 -->
-                    <div class="sub-zone">
-                        <div class="route-line">
-                            <span class="cableway">🚡 «Реликтовый лес»</span>
-                            <span>960 → 1460 м</span>
-                        </div>
-                        <div style="font-size:0.85rem; padding: 4px 0;">пересадочная станция</div>
+                <!-- 960 -->
+                <div class="zone-card" style="background: linear-gradient(145deg, #ffffff, #f3fef7);">
+                    <div class="zone-header">
+                        <span class="zone-title">🌲 Поляна 960</span>
+                        <span class="elevation-badge">высота 960</span>
                     </div>
-                    <!-- 1460->2200 Вершина -->
-                    <div class="sub-zone">
-                        <div class="route-line">
-                            <span class="cableway">🚡 «Вершина»</span>
-                            <span>1460 → 2200 м</span>
+                    <div class="points-list" style="margin-bottom: 6px;">
+                        <span class="point">🐕 Хаски центр</span>
+                        <span class="point">🦙 Дача альпака</span>
+                        <span class="point">🌳 Лес чудес</span>
+                        <span class="point">🦫 Капибара и друзья</span>
+                        <span class="point">♨️ Горные бани 4 стихии</span>
+                        <span class="point">🏨 Отели, рестораны, бары</span>
+                        <span class="point">🔭 Смотровые</span>
+                    </div>
+                    <div style="margin-top: 16px;">
+                        <div class="sector-divider">⬇️ Два сектора ⬇️</div>
+                    </div>
+
+                    <!-- Восточный сектор -->
+                    <div class="nested">
+                        <div style="font-weight: 700; color: #0f766e; margin: 8px 0 2px;">🌄 ВОСТОЧНЫЙ СЕКТОР</div>
+                        <div class="sub-zone">
+                            <div class="route-line">
+                                <span class="cableway">🚡 «Восточный лес»</span>
+                                <span>960 → 1000 м</span>
+                                <span style="color:#334155;">(пересадочная)</span>
+                            </div>
                         </div>
-                        <div class="points-list">
-                            <span class="point">🔭 Панорамная 360° смотровая</span>
-                            <span class="point">🍽️ Ресторан Вершина</span>
-                            <span class="point">🎢 Горные качели Gorki fly</span>
-                            <span class="point">📸 Фотослужба</span>
+                        <div class="sub-zone">
+                            <div class="route-line">
+                                <span class="cableway">🚡 «Старт чемпиона»</span>
+                                <span>1000 → 900 м</span>
+                            </div>
+                            <div class="points-list">
+                                <span class="point">🪢 Верёвочный парк</span>
+                            </div>
+                        </div>
+                        <div class="sub-zone">
+                            <div class="route-line">
+                                <span class="cableway">🚡 «Водопад Поликаря»</span>
+                                <span>900 → 1370 м</span>
+                            </div>
+                            <div class="points-list">
+                                <span class="point" style="background:#0f766e; color:white;">💧 Водопад Поликаря</span>
+                            </div>
                         </div>
                     </div>
-                    <!-- 2200->2050 Аибга -->
-                    <div class="sub-zone">
-                        <div class="route-line">
-                            <span class="cableway">🚡 «Аибга»</span>
-                            <span>2200 → 2050 м</span>
+
+                    <!-- Центральный сектор -->
+                    <div class="nested" style="margin-top: 16px;">
+                        <div style="font-weight: 700; color: #1e3a8a; margin: 8px 0 2px;">🏔️ ЦЕНТРАЛЬНЫЙ СЕКТОР</div>
+                        <div class="sub-zone">
+                            <div class="route-line">
+                                <span class="cableway">🚡 «Реликтовый лес»</span>
+                                <span>960 → 1460 м</span>
+                            </div>
+                            <div style="font-size:0.85rem; padding: 4px 0;">пересадочная станция</div>
                         </div>
-                        <div class="points-list">
-                            <span class="point">⛺ Горный цирк (зона между пиками)</span>
-                            <span class="point">🏕️ Палаточный кемпинг/глэмпинг</span>
+                        <div class="sub-zone">
+                            <div class="route-line">
+                                <span class="cableway">🚡 «Вершина»</span>
+                                <span>1460 → 2200 м</span>
+                            </div>
+                            <div class="points-list">
+                                <span class="point">🔭 Панорамная 360° смотровая</span>
+                                <span class="point">🍽️ Ресторан Вершина</span>
+                                <span class="point">🎢 Горные качели Gorki fly</span>
+                                <span class="point">📸 Фотослужба</span>
+                            </div>
+                        </div>
+                        <div class="sub-zone">
+                            <div class="route-line">
+                                <span class="cableway">🚡 «Аибга»</span>
+                                <span>2200 → 2050 м</span>
+                            </div>
+                            <div class="points-list">
+                                <span class="point">⛺ Горный цирк</span>
+                                <span class="point">🏕️ Кемпинг/глэмпинг</span>
+                            </div>
+                        </div>
+                        <div class="sub-zone">
+                            <div class="route-line">
+                                <span class="cableway">🚡 «Черная пирамида»</span>
+                                <span>2050 → 2375 м</span>
+                            </div>
+                            <div class="points-list">
+                                <span class="point">🏔️ Пик Чёрная пирамида</span>
+                                <span class="point">⚡ Зиплайн Gorki fly</span>
+                                <span class="point">🧗 Виа Фератта (18+)</span>
+                            </div>
                         </div>
                     </div>
-                    <!-- 2050->2375 Чёрная пирамида -->
-                    <div class="sub-zone">
-                        <div class="route-line">
-                            <span class="cableway">🚡 «Черная пирамида»</span>
-                            <span>2050 → 2375 м</span>
-                        </div>
-                        <div class="points-list">
-                            <span class="point">🏔️ Пик Чёрная пирамида</span>
-                            <span class="point">⚡ Зиплайн Gorki fly</span>
-                            <span class="point">🧗 Виа Фератта (18+)</span>
-                        </div>
+                </div>
+
+                <!-- Внешние услуги -->
+                <div class="outside-card">
+                    <div class="outside-title">
+                        <span>🎫 Услуги на 540 и вне курорта</span>
+                    </div>
+                    <div class="outside-list">
+                        <span class="point extra">🚁 Вертолёты</span>
+                        <span class="point extra">🎢 Сочи парк</span>
+                        <span class="point extra">🏍️ Мото и квадро</span>
+                        <span class="point extra">🛷 Санно-бобслей</span>
+                        <span class="point extra">🌊 Каньонинг</span>
+                        <span class="point extra">🌉 Skypark</span>
+                        <span class="point extra">🚙 Джип-туры</span>
+                        <span class="point extra">🏎️ Багги</span>
+                        <span class="point extra">🛵 Квадроциклы</span>
+                        <span class="point extra">💦 Аквапарк Волна</span>
                     </div>
                 </div>
             </div>
-
-            <!-- Внешние услуги / 540 и окрестности -->
-            <div class="outside-card">
-                <div class="outside-title">
-                    <span>🎫 Услуги на 540 и вне курорта</span>
-                </div>
-                <div class="outside-list">
-                    <span class="point extra">🚁 Экскурсии на вертолётах</span>
-                    <span class="point extra">🎢 Сочи парк</span>
-                    <span class="point extra">🏍️ Мото и квадротуры на Аибгу</span>
-                    <span class="point extra">🛷 Санно-бобслейная трасса</span>
-                    <span class="point extra">🌊 Каньонинг</span>
-                    <span class="point extra">🌉 Skypark</span>
-                    <span class="point extra">🚙 Джип-туры</span>
-                    <span class="point extra">🏎️ Багги</span>
-                    <span class="point extra">🛵 Экскурсии на квадроциклах</span>
-                    <span class="point extra">💦 Аквапарк Волна</span>
-                </div>
-            </div>
-
         </div>
+
+        <!-- ===== ВКЛАДКА 2: БИЛЕТЫ И ТАРИФЫ ===== -->
+        <div class="tab-content" id="tab2Content">
+            <div class="ticket-grid">
+                <!-- Билеты -->
+                <div style="font-size:1.4rem; font-weight:800; margin-bottom:6px;">🎫 Билеты</div>
+
+                <div class="ticket-card">
+                    <h3>Панорама Красной Поляны</h3>
+                    <div class="ticket-desc">Включает <strong>все канатные дороги</strong> курорта.</div>
+                    <span class="badge-tariff">Полный доступ</span>
+                    <span class="badge-tariff">Все высоты</span>
+                </div>
+
+                <div class="ticket-card">
+                    <h3>Поляна 960</h3>
+                    <div class="ticket-desc">Подъём только на одной канатной дороге «Красная поляна» до высоты 960 м.</div>
+                    <span class="badge-tariff">540 → 960</span>
+                </div>
+
+                <div class="ticket-card">
+                    <h3>Закат в горах</h3>
+                    <div class="ticket-desc">Канатные дороги: «Красная поляна», «Реликтовый лес», «Вершина». Подъём с 540 до 2200 м.</div>
+                    <span class="badge-tariff">⏰ действует с 16:00</span>
+                </div>
+
+                <div style="font-size:1.4rem; font-weight:800; margin:20px 0 6px;">🔥 Спец-предложения</div>
+
+                <div class="ticket-card special-offer">
+                    <h3>«Я — Сочинец»</h3>
+                    <div class="ticket-desc">Билет до 2200 м со <strong>скидкой 25%</strong>. Предъявить прописку в г. Сочи или фт. Сириус.</div>
+                    <span class="badge-tariff">скидка 25%</span>
+                </div>
+
+                <div class="ticket-card special-offer">
+                    <h3>Семейный пакет</h3>
+                    <div class="ticket-desc"><strong>4 билета Панорама Красной Поляны:</strong> 2 взрослых + 2 детских. <br>Один детский — <strong>бесплатно</strong>!</div>
+                    <span class="badge-tariff">👨‍👩‍👧‍👦 1 детский = 0 ₽</span>
+                </div>
+
+                <div style="font-size:1.4rem; font-weight:800; margin:20px 0 6px;">👤 Типы клиента</div>
+
+                <div class="client-types">
+                    <div class="client-type-item">
+                        <span class="client-name">Взрослый</span>
+                        <span>от 15 лет</span>
+                    </div>
+                    <div class="client-type-item">
+                        <span class="client-name">Детский</span>
+                        <span>7 – 14 лет включительно</span>
+                    </div>
+                    <div class="client-type-item">
+                        <span class="client-name">Малыш</span>
+                        <span>до 6 лет включительно</span>
+                        <span class="client-discount">любой билет = 1 ₽</span>
+                    </div>
+                    <div class="client-type-item">
+                        <span class="client-name">Льготный 1</span>
+                        <span>60+, инвалиды 2 и 3 гр., сопровождающие инв. 1 гр., многодетные, ветераны БД</span>
+                        <span class="client-discount">скидка 20%</span>
+                    </div>
+                    <div class="client-type-item">
+                        <span class="client-name">Льготный 2</span>
+                        <span>70+, инвалиды 1 категории, «ребёнок-инвалид»</span>
+                        <span class="client-discount">1 ₽ за любой билет</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопка перехода на следующую вкладку (внизу) -->
+        <div class="footer-nav" id="footerNav">
+            <button class="next-btn" id="nextTabBtn">
+                🎫 Перейти к билетам и тарифам →
+            </button>
+        </div>
+
         <div class="footer-note">
-            ⛷️ Интерактивная памятка · помоги гостям сориентироваться
+            ⛷️ Справочник эксперта · помоги гостям выбрать лучшее
         </div>
     </div>
 
-    <!-- Небольшой JS для интерактивных подсказок (чистый JS, без сервера) -->
     <script>
         (function() {
-            // Добавляем лёгкую интерактивность: тап/клик по канатной дороге подсвечивает маршрут
+            // Переключение вкладок
+            const tab1Btn = document.getElementById('tab1Btn');
+            const tab2Btn = document.getElementById('tab2Btn');
+            const tab1Content = document.getElementById('tab1Content');
+            const tab2Content = document.getElementById('tab2Content');
+            const nextTabBtn = document.getElementById('nextTabBtn');
+
+            function activateTab(tabNumber) {
+                if (tabNumber === 1) {
+                    tab1Btn.classList.add('active');
+                    tab2Btn.classList.remove('active');
+                    tab1Content.classList.add('active');
+                    tab2Content.classList.remove('active');
+                    nextTabBtn.innerHTML = '🎫 Перейти к билетам и тарифам →';
+                    nextTabBtn.style.backgroundColor = '#1e3a8a';
+                } else {
+                    tab2Btn.classList.add('active');
+                    tab1Btn.classList.remove('active');
+                    tab2Content.classList.add('active');
+                    tab1Content.classList.remove('active');
+                    nextTabBtn.innerHTML = '🗺️ Вернуться к схеме курорта';
+                    nextTabBtn.style.backgroundColor = '#0f766e';
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            tab1Btn.addEventListener('click', () => activateTab(1));
+            tab2Btn.addEventListener('click', () => activateTab(2));
+            nextTabBtn.addEventListener('click', () => {
+                const isTab1Active = tab1Content.classList.contains('active');
+                if (isTab1Active) {
+                    activateTab(2);
+                } else {
+                    activateTab(1);
+                }
+            });
+
+            // Интерактив для канатных дорог (подсветка маршрута)
             const cableways = document.querySelectorAll('.cableway');
             cableways.forEach(cw => {
                 cw.addEventListener('click', function(e) {
                     e.stopPropagation();
-                    // Убираем предыдущую подсветку
                     document.querySelectorAll('.route-line').forEach(rl => rl.style.backgroundColor = '#f8fafc');
                     document.querySelectorAll('.cableway').forEach(c => c.style.backgroundColor = '#0f766e');
-                    // Подсвечиваем родительский маршрут
                     const parentRoute = this.closest('.route-line');
-                    if (parentRoute) {
-                        parentRoute.style.backgroundColor = '#fef9c3';
-                    }
-                    this.style.backgroundColor = '#1e3a8a';
-                    // Через 1.5 сек возвращаем
+                    if (parentRoute) parentRoute.style.backgroundColor = '#fef9c3';
+                    this.style.backgroundColor = '#b91c1c';
                     setTimeout(() => {
                         document.querySelectorAll('.route-line').forEach(rl => rl.style.backgroundColor = '#f8fafc');
                         document.querySelectorAll('.cableway').forEach(c => c.style.backgroundColor = '#0f766e');
                     }, 1500);
                 });
             });
-
-            // Подсказка для точек услуг: меняем курсор
-            const points = document.querySelectorAll('.point');
-            points.forEach(p => {
-                p.style.cursor = 'default';
-                p.title = p.innerText; // показывает название при наведении
-            });
-
-            console.log('Схема курорта готова. Всего канатных дорог:', cableways.length);
         })();
     </script>
 </body>
